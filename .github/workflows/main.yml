@@ -53,7 +53,7 @@ jobs:
 
       - name: Install Haxelib
         run: |
-          mkdir -p ~/.haxelib && haxelib setup ~/.haxelib
+          mkdir -p ~/.haxelib && haxelib setup ~/.haxelib-063-v2
           haxelib install hxcpp 4.2.1 > /dev/null
           haxelib install lime 7.9.0 > /dev/null
           haxelib install openfl 9.1.0 > /dev/null
