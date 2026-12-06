@@ -45,40 +45,31 @@ jobs:
         with:
           haxe-version: 4.2.0
 
+      - name: Cache Haxelib
+        uses: actions/cache@v4
+        with:
+          path: ~/.haxelib
+          key: haxelib-063-${{ runner.os }}-${{ hashFiles('.github/workflows/main.yml') }}
+
       - name: Install Haxelib
         run: |
-          haxelib setup ~/haxelib
+          mkdir -p ~/.haxelib && haxelib setup ~/.haxelib
           haxelib install hxcpp 4.2.1 > /dev/null
-          haxelib install lime 7.9.0
-          haxelib install openfl 9.1.0
-          haxelib --never install flixel 4.11.0
+          haxelib install lime 7.9.0 > /dev/null
+          haxelib install openfl 9.1.0 > /dev/null
+          haxelib --never install flixel 4.11.0 > /dev/null
           haxelib run lime setup flixel
-          haxelib install flixel-tools
-          haxelib install flixel-ui
-          haxelib install flixel-addons 2.11.0
-          haxelib install tjson
-          haxelib install hxjsonast
-          haxelib install hscript
-          haxelib git hxCodec https://github.com/SPLCoding/hxCodec-but-it-works-xd.git
-          haxelib git linc_luajit https://github.com/Sirox228/linc_luajit
-          haxelib git extension-androidtools https://github.com/MaysLastPlay77/extension-androidtools
-          haxelib install hxcpp-debug-server
+          haxelib install flixel-tools > /dev/null
+          haxelib install flixel-ui > /dev/null
+          haxelib install flixel-addons 2.11.0 > /dev/null
+          haxelib install tjson > /dev/null
+          haxelib install hxjsonast > /dev/null
+          haxelib install hscript > /dev/null
+          for i in 1 2 3; do haxelib git hxCodec https://github.com/NF|Coding/hxCodec-but-it-works-xd.git && break || sleep 5; done
+          for i in 1 2 3; do haxelib git linc_luajit https://github.com/Sirox228/linc_luajit && break || sleep 5; done
+          for i in 1 2 3; do haxelib git extension-androidtools https://github.com/MAJigsaw77/extension-androidtools && break || sleep 5; done
+          haxelib install hxcpp-debug-server > /dev/null
           haxelib list
-      - name: Create Version Tag
-        run: echo "${{github.run_id}}" > VERSION
-
-      - name: Setup Lime
-        run: |
-          haxelib run lime setup -alias -y
-          haxelib run lime config ANDROID_SDK $ANDROID_HOME
-          haxelib run lime config ANDROID_NDK_ROOT $ANDROID_NDK_HOME
-          haxelib run lime config JAVA_HOME $JAVA_HOME
-          haxelib run lime config ANDROID_SETUP true
-          haxelib set lime 7.9.0
-          haxelib set openfl 9.1.0
-          haxelib set flixel 4.11.0
-          haxelib set flixel-addons 2.11.0
-          haxelib set hxcpp 4.2.1
         env:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
 
